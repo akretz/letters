@@ -1,0 +1,16 @@
+name: Build Letter
+on: push
+
+jobs:
+  build-resume:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: ^0.14.0
+      - run: typst compile letter.typ
+      - uses: actions/upload-artifact@v4
+        with:
+          name: letter
+          path: letter.pdf
